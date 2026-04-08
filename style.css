@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css?family=VT323');
+
+/* Update the top of your style.css */
+html {
+    background-color: #000;
+    /* Move these settings from body to html */
+    background-image: url('darkgrey-pattern.webp');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    image-rendering: pixelated;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; 
+    /* CRITICAL: Must be transparent to see the HTML background */
+    background: transparent !important; 
+    color: white;
+    font-family: 'VT323', monospace; 
+    font-size: 26px;
+}
+
+.background-system {
+    position: fixed;
+    inset: 0;
+    /* Sit between the background image and the UI */
+    z-index: -5; 
+    pointer-events: none;
+}
+
+#app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    background: transparent !important;
+}
+
+#top-bar {
+    flex: 0 0 65px;
+    flex-shrink: 0;
+    background: #bcbcbc; 
+    display: flex;
+    align-items: center;
+    /* Remove horizontal padding so buttons touch the very edges */
+    padding: 0; 
+    gap: 0; /* Buttons will now sit side-by-side */
+    border-top: 4px solid #eeeeee;
+    border-left: 4px solid #eeeeee;
+    border-bottom: 4px solid #555555;
+    box-sizing: border-box;
+    z-index: 20;
+}
+
+#cube-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    position: relative;
+}
+
+#controls {
+    flex: 0 0 90px;
+    flex-shrink: 0;
+    /* Matching industrial grey */
+    background: #bcbcbc;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    /* 3D Bevel effect reversed for the bottom bar */
+    border-top: 4px solid #eeeeee;
+    border-bottom: 4px solid #555555;
+    border-left: 4px solid #eeeeee;
+    box-sizing: border-box;
+}
+
+#controls label {
+    color: #222;
+    font-weight: bold;
+}
+
+.btn-group { display: flex; gap: 15px; }
+.slider-box { display: flex; gap: 15px; align-items: center; }
+
+.btn, .menu-btn {
+    background: #7C7C7C;
+    border-bottom: 4px inset rgba(0,0,0,.5);
+    border-left: 4px inset rgba(0,0,0,.5);
+    border-right: 4px inset rgba(255,255,255,.5);
+    border-top: 4px inset rgba(255,255,255,.5);
+    box-sizing: border-box;
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'VT323', monospace;
+    text-transform: uppercase;
+    transition: background 0.1s, transform 0.05s;
+}
+
+.menu-btn { font-size: 1.6rem; padding: 4px 12px; height: 54px; }
+.btn { font-size: 1.4rem; padding: 8px 20px; min-width: 150px; height: 54px; }
+
+.btn:hover, .menu-btn:hover { background: #BCBCBC; }
+.btn:active, .menu-btn:active {
+    border-top: 4px inset rgba(0,0,0,.5);
+    border-left: 4px inset rgba(0,0,0,.5);
+    border-bottom: 4px inset rgba(255,255,255,.5);
+    border-right: 4px inset rgba(255,255,255,.5);
+    transform: translateY(2px);
+}
+
+.btn.primary { background: #881400; }
+.btn.primary:hover { background: #A81000; }
+.btn.secondary { background: #005800; }
+.btn.secondary:hover { background: #006800; }
+
+#modes-btn {
+    font-size: 1.6rem;
+    padding: 4px 12px;
+    height: 54px;
+    width: 400px;
+    margin-left: 20px;
+    margin-right: 20px;
+    background-color: blue;
+}
+
+#bg-switch-btn {
+    background-color: rgb(0, 182, 0);
+}
+
+#open-menu {
+    background-color: rgb(255, 0, 0);
+}
+#undo-btn, #redo-btn {
+    background-color: rgb(255, 174, 0);
+}
+#reset-btn {
+    background-color: rgb(12, 192, 5);
+}
+
+#login-btn{
+    background-color: rgb(12, 192, 5);
+}
+
+#account-btn{
+    background-color: rgb(255, 255, 0);
+}
+
+#settings-btn{
+    background-color: rgb(255, 0, 0);
+}
+
+.account-img {
+    height: 80%; /* Prevents the image from touching the 3D borders */
+    width: auto;
+    image-rendering: pixelated; /* Keeps pixel-art icons from blurring */
+    pointer-events: none;       /* Prevents the image from blocking the button click */
+}
+
+.background-system {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  opacity: .08;
+  background: url('https://ice-creme.de/images/background-noise.png');
+}
+
+.noise-moving { animation: noise-anim 1s infinite alternate; }
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .3;
+}
+
+.scanlines:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, .5) 51%);
+  background-size: 100% 4px;
+  animation: scanlines-scroll .2s linear infinite;
+}
+
+@keyframes noise-anim { from { background-position: 0 0; } to { background-position: 5% 5%; } }
+@keyframes scanlines-scroll { from { background-position: 0 0; } to { background-position: 0 4px; } }
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: #222;
+    margin: 10vh auto;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+    border: 1px solid #444;
+}
